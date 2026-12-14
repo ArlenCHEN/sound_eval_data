@@ -44,6 +44,9 @@ function caseCard(row) {
   details.append(element("h2", row.subset + " · " + taskNames[row.subset]));
   details.append(element("p", row.id + " · " + row.language.toUpperCase() + " · " + row.duration.toFixed(2) + " 秒", "case-meta"));
   details.append(element("p", row.prompt, "caption"));
+  const clapText = element("p", undefined, "clap-text");
+  clapText.append(element("span", "CLAP 文本", "clap-label"), document.createTextNode(row.clap_text));
+  details.append(clapText);
   const audio = element("div", undefined, "tracks");
   audio.append(track(row, "source"), track(row, "target"));
   article.append(details, audio);
@@ -75,7 +78,7 @@ function initialize(data) {
     }
     const rows = rowsByOperation.get(state.operation).filter(row =>
       (state.subset === "all" || row.subset === state.subset)
-      && [row.id, row.prompt, row.subset, taskNames[row.subset]]
+      && [row.id, row.prompt, row.clap_text, row.subset, taskNames[row.subset]]
         .some(value => value.toLowerCase().includes(state.query)));
     pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
     state.page = Math.min(state.page, pageCount - 1);
